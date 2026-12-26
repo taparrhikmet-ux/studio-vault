@@ -1,0 +1,4 @@
+server.rb
+wrangler.jsonc
+.gitignore
+.DS_Store
