@@ -7,7 +7,40 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="desktop-stage">
+  <!-- Lock / Sign-In Screen -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="auth-card-top">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+      </div>
+      <div class="auth-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h1 class="auth-title" id="authTitle">StudioVault</h1>
+      <p class="auth-subtitle" data-i18n="authSubtitle">Sign in to manage studio equipment &amp; rentals</p>
+      <form id="authForm" class="auth-form">
+        <div class="form-field">
+          <label class="field-label" for="authUser" data-i18n="authUserLabel">Username</label>
+          <input type="text" id="authUser" class="mac-input" autocomplete="username" required value="admin" />
+        </div>
+        <div class="form-field">
+          <label class="field-label" for="authPass" data-i18n="authPassLabel">Password</label>
+          <input type="password" id="authPass" class="mac-input" autocomplete="current-password" required data-i18n-placeholder="authPassPlaceholder" placeholder="Enter password..." />
+        </div>
+        <div class="auth-error" id="authError" hidden></div>
+        <button type="submit" class="btn btn-primary auth-submit" data-i18n="authSignInBtn">Unlock StudioVault</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="desktop-stage" id="appStage" hidden>
     <div class="macos-window" id="macosWindow">
       <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
 
@@ -72,6 +105,12 @@
             <span data-i18n="importBtn">Import</span>
             <input type="file" id="importDataInput" accept="application/json" hidden />
           </label>
+          <button class="sidebar-foot-btn" id="clearAllBtn" title="Delete all gear items" style="color:var(--red)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+          <button class="sidebar-foot-btn" id="lockAppBtn" title="Lock StudioVault">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
           <button class="sidebar-foot-btn" id="shortcutsBtn" title="Keyboard Shortcuts (⌘/)">
             <span class="kbd">⌘/</span>
           </button>
