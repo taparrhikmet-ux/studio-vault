@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>StudioVault — Studio Gear &amp; Rentals</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-stage">
+    <div class="macos-window" id="macosWindow">
+      <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+      <!-- Translucent Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <div class="traffic-lights" aria-label="Window Controls">
+            <span class="tl-dot tl-red" title="Close"><span>&times;</span></span>
+            <span class="tl-dot tl-yellow" title="Minimize"><span>&minus;</span></span>
+            <span class="tl-dot tl-green" title="Zoom"><span>+</span></span>
+          </div>
+          <div class="sidebar-top-actions">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="fr">FR</button>
+              <button class="lang-btn" data-lang="ar">AR</button>
+            </div>
+            <button class="icon-tool-btn" id="themeToggleBtn" title="Toggle Light / Dark Mode" aria-label="Toggle Light or Dark Mode">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-scroll">
+          <div class="sidebar-group">
+            <div class="sidebar-heading" data-i18n="library">Library</div>
+            <nav class="nav-menu" aria-label="Main Navigation">
+              <button class="nav-item active" data-view="inventory">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span data-i18n="navAllGear">All Gear</span>
+                <span class="nav-count" id="navCountAll">0</span>
+              </button>
+              <button class="nav-item" data-view="rentals">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span data-i18n="navActiveRentals">Active Rentals</span>
+                <span class="nav-count accent" id="navCountRented">0</span>
+              </button>
+              <button class="nav-item" data-view="history">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                <span data-i18n="navHistory">Rental History</span>
+                <span class="nav-count" id="navCountHistory">0</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-heading" data-i18n="categories">Categories</div>
+            <div class="category-list" id="sidebarCategories"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="sidebar-foot-btn" id="exportDataBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span data-i18n="exportBtn">Export</span>
+          </button>
+          <label class="sidebar-foot-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="importBtn">Import</span>
+            <input type="file" id="importDataInput" accept="application/json" hidden />
+          </label>
+          <button class="sidebar-foot-btn" id="shortcutsBtn" title="Keyboard Shortcuts (⌘/)">
+            <span class="kbd">⌘/</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Window Column -->
+      <div class="main-column">
+        <!-- macOS Title / Top Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-tool-btn" id="toggleSidebarBtn" aria-label="Toggle Sidebar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            </button>
+            <div class="topbar-title-wrap">
+              <h1 class="topbar-title" id="pageTitle">All Gear</h1>
+              <span class="topbar-count" id="topbarSubtitle">0 items</span>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="mac-search" id="searchBox">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search gear or renter..." aria-label="Search gear" />
+              <span class="kbd">⌘F</span>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="View mode">
+              <button class="seg-btn active" data-layout="grid" title="Grid View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+              <button class="seg-btn" data-layout="list" title="List View">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+
+            <button class="icon-tool-btn hide-mobile" id="cmdPaletteBtn" title="Command Palette (⌘K)" aria-label="Command Palette">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </button>
+
+            <button class="btn btn-primary" id="addGearBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span data-i18n="addGearBtn">Add Gear</span>
+              <span class="kbd kbd-on-accent">⌘N</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Content Workspace + Slide-out Inspector -->
+        <div class="workspace-body">
+          <main class="content-scroll">
+            <!-- Compact Summary Strip -->
+            <section class="summary-strip" id="summaryStrip" aria-label="Studio Summary">
+              <div class="summary-pill">
+                <span class="summary-label" data-i18n="statTotal">Total</span>
+                <strong id="statTotal">0</strong>
+                <span class="summary-sub" id="statValueTotal">$0</span>
+              </div>
+              <div class="summary-pill">
+                <span class="summary-dot dot-green"></span>
+                <span class="summary-label" data-i18n="statAvailable">Available</span>
+                <strong id="statAvailable">0</strong>
+              </div>
+              <div class="summary-pill">
+                <span class="summary-dot dot-orange"></span>
+                <span class="summary-label" data-i18n="statRented">Rented Out</span>
+                <strong id="statRented">0</strong>
+                <span class="summary-sub" id="statDailyOut">$0/d</span>
+              </div>
+              <div class="summary-pill">
+                <span class="summary-dot dot-red"></span>
+                <span class="summary-label" data-i18n="statAttention">Attention</span>
+                <strong id="statAttention">0</strong>
+                <span class="summary-sub" id="statAttentionMeta">0 overdue</span>
+              </div>
+            </section>
+
+            <!-- Progressive Filter Bar -->
+            <section class="filter-bar" id="toolbar">
+              <div class="filter-pills" id="statusPills" role="tablist">
+                <button class="filter-pill active" data-status="all" data-i18n="filterAll">All</button>
+                <button class="filter-pill" data-status="available" data-i18n="statusAvailable">Available</button>
+                <button class="filter-pill" data-status="rented" data-i18n="statusRented">Rented Out</button>
+                <button class="filter-pill" data-status="overdue" data-i18n="statusOverdue">Overdue</button>
+                <button class="filter-pill" data-status="maintenance" data-i18n="statusMaintenance">Maintenance</button>
+              </div>
+              <div class="filter-right">
+                <select id="sortSelect" class="mac-select" aria-label="Sort gear">
+                  <option value="updated" data-i18n="sortUpdated">Recently Updated</option>
+                  <option value="name" data-i18n="sortName">Name (A–Z)</option>
+                  <option value="rate-desc" data-i18n="sortRate">Daily Rate (High–Low)</option>
+                  <option value="status" data-i18n="sortStatus">Status</option>
+                </select>
+                <button class="btn btn-subtle btn-sm" id="loadSamplesBtn" data-i18n="loadSamples">Load Samples</button>
+              </div>
+            </section>
+
+            <!-- Dynamic Content -->
+            <section id="contentArea" class="content-area"></section>
+          </main>
+
+          <!-- Slide-out Detail Inspector Panel -->
+          <aside class="inspector-panel" id="inspectorPanel" hidden aria-label="Gear Inspector">
+            <div class="inspector-header">
+              <span class="inspector-title" data-i18n="inspectorTitle">Details</span>
+              <button class="icon-tool-btn" id="closeInspectorBtn" aria-label="Close Inspector">&times;</button>
+            </div>
+            <div class="inspector-scroll" id="inspectorBody"></div>
+            <div class="floating-action-bar" id="inspectorActionBar"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Gear Sheet Modal -->
+  <div class="modal-backdrop" id="gearModalBackdrop" hidden>
+    <div class="mac-sheet" role="dialog" aria-modal="true" aria-labelledby="gearModalTitle">
+      <div class="sheet-header">
+        <h2 id="gearModalTitle" data-i18n="addGearTitle">Add Studio Gear</h2>
+        <button class="icon-tool-btn" id="closeGearModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="gearForm" class="sheet-body">
+        <input type="hidden" id="gearId" />
+
+        <div class="drop-photo-box" id="photoDropZone">
+          <div class="image-preview-box" id="imagePreviewBox">
+            <img id="imagePreviewImg" alt="Gear preview" hidden />
+            <div class="image-placeholder" id="imagePlaceholder">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span data-i18n="dropPhoto">Drop photo</span>
+            </div>
+          </div>
+          <div class="image-controls">
+            <label class="field-label" data-i18n="productPhoto">Product Photo</label>
+            <div class="image-btn-group">
+              <label class="btn btn-subtle btn-sm">
+                <span data-i18n="chooseFile">Choose File…</span>
+                <input type="file" id="gearImageInput" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="removeImageBtn" data-i18n="removeBtn" hidden>Remove</button>
+            </div>
+            <input type="url" id="gearImageUrl" class="mac-input" data-i18n-placeholder="imageUrlPlaceholder" placeholder="Or paste image URL (https://...)" />
+            <span class="field-hint" data-i18n="photoHint">Drag &amp; drop a photo here or on any card. Saved locally.</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field span-2">
+            <label class="field-label" for="gearName" data-i18n="productNameLabel">Product Name *</label>
+            <input type="text" id="gearName" class="mac-input" required data-i18n-placeholder="productNamePlaceholder" placeholder="e.g. ARRI SkyPanel S60-C, Sony FX6..." />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearCategory" data-i18n="categoryLabel">Category *</label>
+            <select id="gearCategory" class="mac-select" required></select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearStatus" data-i18n="availabilityLabel">Availability</label>
+            <select id="gearStatus" class="mac-select">
+              <option value="available" data-i18n="statusAvailable">Available</option>
+              <option value="rented" data-i18n="statusRented">Rented Out</option>
+              <option value="maintenance" data-i18n="statusMaintenance">Maintenance</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearBrand" data-i18n="brandLabel">Brand / Model</label>
+            <input type="text" id="gearBrand" class="mac-input" data-i18n-placeholder="brandPlaceholder" placeholder="e.g. Sony, Aputure" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearSerial" data-i18n="serialLabel">Serial / Asset Tag</label>
+            <input type="text" id="gearSerial" class="mac-input" data-i18n-placeholder="serialPlaceholder" placeholder="e.g. CAM-004" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearRate" data-i18n="dailyRateLabel">Daily Rate ($)</label>
+            <input type="number" id="gearRate" class="mac-input" min="0" step="1" placeholder="120" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearValue" data-i18n="valueLabel">Replacement Value ($)</label>
+            <input type="number" id="gearValue" class="mac-input" min="0" step="1" placeholder="3500" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearCondition" data-i18n="conditionLabel">Condition</label>
+            <select id="gearCondition" class="mac-select">
+              <option value="Excellent" data-i18n="condExcellent">Excellent</option>
+              <option value="Good" data-i18n="condGood">Good</option>
+              <option value="Fair" data-i18n="condFair">Fair</option>
+              <option value="Needs Repair" data-i18n="condRepair">Needs Repair</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gearLocation" data-i18n="locationLabel">Storage Location</label>
+            <input type="text" id="gearLocation" class="mac-input" data-i18n-placeholder="locationPlaceholder" placeholder="e.g. Vault A · Shelf 2" />
+          </div>
+
+          <div class="form-field span-2">
+            <label class="field-label" for="gearNotes" data-i18n="notesLabel">Included Accessories &amp; Notes</label>
+            <textarea id="gearNotes" class="mac-input mac-textarea" rows="2" data-i18n-placeholder="notesPlaceholder" placeholder="Batteries, softbox, hard case..."></textarea>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <button type="button" class="btn btn-danger-ghost" id="deleteGearBtn" data-i18n="deleteBtn" hidden>Delete</button>
+          <div class="sheet-footer-right">
+            <button type="button" class="btn btn-subtle" id="cancelGearModal" data-i18n="cancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" data-i18n="saveGearBtn">Save Gear</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rent Out Sheet Modal -->
+  <div class="modal-backdrop" id="rentModalBackdrop" hidden>
+    <div class="mac-sheet mac-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="rentModalTitle">
+      <div class="sheet-header">
+        <h2 id="rentModalTitle" data-i18n="rentModalTitle">Check Out Gear</h2>
+        <button class="icon-tool-btn" id="closeRentModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="rentForm" class="sheet-body">
+        <input type="hidden" id="rentGearId" />
+        <div class="rent-gear-banner" id="rentGearBanner"></div>
+
+        <div class="form-grid">
+          <div class="form-field span-2">
+            <label class="field-label" for="renterName" data-i18n="renterNameLabel">Rented To (Name / Production) *</label>
+            <input type="text" id="renterName" class="mac-input" required data-i18n-placeholder="renterNamePlaceholder" placeholder="e.g. Alex Rivera / Neon Films" />
+          </div>
+
+          <div class="form-field span-2">
+            <label class="field-label" for="renterContact" data-i18n="renterContactLabel">Phone or Email</label>
+            <input type="text" id="renterContact" class="mac-input" data-i18n-placeholder="renterContactPlaceholder" placeholder="555-0192 or alex@neonfilms.com" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="rentDate" data-i18n="rentDateLabel">Rented Date *</label>
+            <input type="date" id="rentDate" class="mac-input" required />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="rentDueDate" data-i18n="dueDateLabel">Expected Return</label>
+            <input type="date" id="rentDueDate" class="mac-input" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="rentAgreedRate" data-i18n="dailyRateLabel">Daily Rate ($)</label>
+            <input type="number" id="rentAgreedRate" class="mac-input" min="0" step="1" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="rentPaymentStatus" data-i18n="paymentStatusLabel">Payment Status</label>
+            <select id="rentPaymentStatus" class="mac-select">
+              <option value="Unpaid" data-i18n="payUnpaid">Unpaid / Invoice</option>
+              <option value="Deposit Paid" data-i18n="payDeposit">Deposit Paid</option>
+              <option value="Paid in Full" data-i18n="payFull">Paid in Full</option>
+            </select>
+          </div>
+
+          <div class="form-field span-2">
+            <label class="field-label" for="rentNotes" data-i18n="rentNotesLabel">Rental Notes</label>
+            <textarea id="rentNotes" class="mac-input mac-textarea" rows="2" data-i18n-placeholder="rentNotesPlaceholder" placeholder="Included cables, stands, sandbags..."></textarea>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <div class="sheet-footer-right">
+            <button type="button" class="btn btn-subtle" id="cancelRentModal" data-i18n="cancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" data-i18n="confirmCheckoutBtn">Confirm Check-Out</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Spotlight Command Palette (⌘K) -->
+  <div class="modal-backdrop" id="cmdBackdrop" hidden>
+    <div class="command-palette" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cmdInput" data-i18n-placeholder="cmdPlaceholder" placeholder="Type a command or search gear..." autocomplete="off" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Cheat Sheet (⌘/) -->
+  <div class="modal-backdrop" id="shortcutsBackdrop" hidden>
+    <div class="mac-sheet mac-sheet-sm" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+      <div class="sheet-header">
+        <h2 id="shortcutsTitle" data-i18n="shortcutsTitle">Keyboard Shortcuts</h2>
+        <button class="icon-tool-btn" id="closeShortcutsModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="shortcut-list">
+          <div class="shortcut-row"><span data-i18n="scAdd">Add New Gear</span><span class="kbd">⌘N</span></div>
+          <div class="shortcut-row"><span data-i18n="scSearch">Search Gear &amp; Renters</span><span class="kbd">⌘F</span></div>
+          <div class="shortcut-row"><span data-i18n="scCmd">Command Palette</span><span class="kbd">⌘K</span></div>
+          <div class="shortcut-row"><span data-i18n="scView">Toggle Grid / List View</span><span class="kbd">⌘1 / ⌘2</span></div>
+          <div class="shortcut-row"><span data-i18n="scHelp">Keyboard Shortcuts</span><span class="kbd">⌘/</span></div>
+          <div class="shortcut-row"><span data-i18n="scEsc">Close Panel or Modal</span><span class="kbd">Esc</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Translucent Toasts -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
