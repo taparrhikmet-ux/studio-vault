@@ -1,0 +1,10 @@
+{
+  "name": "StudioVault",
+  "short_name": "StudioVault",
+  "description": "Studio gear inventory, rental tracking, and client portal with reminders.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#007AFF",
+  "orientation": "any"
+}
