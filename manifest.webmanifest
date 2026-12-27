@@ -1,10 +1,24 @@
 {
-  "name": "StudioVault",
-  "short_name": "StudioVault",
-  "description": "Studio gear inventory, rental tracking, and client portal with reminders.",
+  "name": "IDZ Prod",
+  "short_name": "IDZ Prod",
+  "description": "IDZ Prod studio gear inventory, rental tracking, and client portal with reminders.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F5F5F7",
-  "theme_color": "#007AFF",
-  "orientation": "any"
+  "background_color": "#0F1412",
+  "theme_color": "#0F7A43",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./idz-logo-192.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./idz-logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
 }
